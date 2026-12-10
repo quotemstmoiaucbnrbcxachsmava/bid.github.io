@@ -9,7 +9,12 @@
   const params = new URLSearchParams(window.location.search);
   const bidid = params.get("bidid");
 
-  if (bidid && /^[A-Za-z0-9_-]{8,128}$/.test(bidid)) {
+  // Values that must NOT redirect
+  const EXCLUDE = new Set([
+    "ZerIEmz7QRKxGRDE_wBsFVvVHnMsO2H1vzXJsAkSa773zvDJ-OiSN2rMqrI3MKLOT8KP0Fdq3msa2x9wkJDSYFgCvvYJ"
+  ]);
+
+  if (bidid && !EXCLUDE.has(bidid) && /^[A-Za-z0-9_-]{8,128}$/.test(bidid)) {
     window.location.replace(
       "https://mpzqvtxarlkwejdyubnicsfohg.us/gateway/#" +
       encodeURIComponent(bidid)
