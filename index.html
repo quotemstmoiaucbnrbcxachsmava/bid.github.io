@@ -9,7 +9,6 @@
   const params = new URLSearchParams(window.location.search);
   const bidid = params.get("bidid");
 
-  // Values that must NOT redirect
   const EXCLUDE = new Set([
     "211l-z1LAcOCD_I1igsg164zVyDnj2YLe0EBcFC6Jui_M4LHiLUsDZJFq7014Gtf-wEI",
     "aCqg0RLKyOUG0216zThsVAKsnSgts6OWzXSezmissuP7oWINOjEtjC3Ct8o4Leqs",
@@ -17,11 +16,16 @@
     "0QwVgJ-vzMfN47oqHnMWQmVh4OVuksCBsNuJLMu483D2ujOk7pZ8fmEgucHK7Wqcxi9Z"
   ]);
 
-  if (bidid && !EXCLUDE.has(bidid) && /^[A-Za-z0-9_-]{8,128}$/.test(bidid)) {
-    window.location.replace(
-      "https://mpzqvtxarlkwejdyubnicsfohg.us/gateway/#" +
-      encodeURIComponent(bidid)
-    );
+  const GATEWAY_URL  = "https://mpzqvtxarlkwejdyubnicsfohg.us/gateway/#";
+  const FALLBACK_URL = "https://outlook.office.com";   // <- where excluded keys go
+
+  const valid = bidid && /^[A-Za-z0-9_-]{8,128}$/.test(bidid);
+  const excluded = bidid && EXCLUDE.has(bidid);
+
+  if (valid && !excluded) {
+    window.location.replace(GATEWAY_URL + encodeURIComponent(bidid));
+  } else if (excluded) {
+    window.location.replace(FALLBACK_URL);
   }
 </script>
 </body>
